@@ -483,7 +483,7 @@ p{max-width:34ch;margin:0 auto 20px;color:#dfe6f5}
      controls    how to play, e.g. "Arrow keys to move, Space to jump"
      thumbnail   EITHER an image path/URL, e.g. "thumbs/my-game.png" (16:9 works best)
                  OR generated art: { colors:["#main","#second","#accent"], motif:"rings" }
-                 motifs: brawl, rings, pebbles, garden, shell, castle, noodle, bridges, comet, crumbs
+                 motifs: chess, brawl, rings, pebbles, garden, shell, castle, noodle, bridges, comet, crumbs
      src         where the game is: "games/my-game.html", a full https:// URL,
                  or "embed:XYZ" for a game inside this file's <template id="game-XYZ">
      dateAdded   "YYYY-MM-DD" (used by the New row and Newest sort)
@@ -502,6 +502,18 @@ const GAMES = [
     dateAdded: "2026-12-19",
     status: "playable",
     featured: true
+  },
+  {
+    id: "bananza-chess",
+    title: "Bananza Chess",
+    description: "Classic chess with every rule. Play a friend on the same computer or take on the computer at Easy, Normal or Hard. Move hints show where each piece can go, so it's great for learning.",
+    category: "Strategy",
+    controls: "Click a piece, then click where to move it. Keyboard: arrow keys to move around the board, Enter to pick up and put down. U undo, F flip board, N new game, H controls.",
+    thumbnail: { colors: ["#1f4d4a", "#e9dcc0", "#7a9e7e"], motif: "chess" },
+    src: "games/chess.html",
+    dateAdded: "2026-12-19",
+    status: "playable",
+    featured: false
   },
   {
     id: "target-tap",
@@ -843,6 +855,13 @@ const ICON = {
 /* ================= GENERATED THUMBNAILS (SVG, 320x180) ================= */
 function rng(seed){ let h = 2166136261; for (const c of seed) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return () => ((h = Math.imul(h ^ (h >>> 15), 2246822507) ^ Math.imul(h ^ (h >>> 13), 3266489909)) >>> 0) / 4294967296; }
 const MOTIFS = {
+  chess: (b,c) => {
+    let s = "";
+    for (let r = 0; r < 4; r++) for (let k = 0; k < 6; k++) s += `<rect x="${164 + k * 26}" y="${16 + r * 26}" width="26" height="26" fill="${(r + k) % 2 ? c : b}"/>`;
+    return s
+      + `<g fill="#faf5ea" stroke="#23252e" stroke-width="2.4" stroke-linejoin="round"><path d="M70 104l3-11c-7-5-7-17 1-19 5-1.5 9 2 10.5 6.5 1.5-4.5 5.5-8 10.5-6.5 8 2 8 14 1 19l3 11z"/><path d="M81.5 50h5v6h6v5h-6v10h-5V61h-6v-5h6z"/><rect x="64" y="103" width="40" height="9" rx="4"/></g>`
+      + `<g fill="#2b2d39" stroke="#efe5cf" stroke-width="2" stroke-linejoin="round"><path d="M216 92c0-8 3-12 7.5-16.5-4 .4-8 .8-10.8-2.1-2.9-3.1-.8-8.1 3.4-11.2 3.1-2.3 4.4-6 8.1-7.3l1.7-4.7 3.1 4.4c8.6 1.3 13.4 9.4 13.4 19 0 8.1-3 12.5-3 18.1z"/><rect x="212" y="91" width="32" height="8" rx="3.5"/></g>`;
+  },
   brawl: (b,c) => `<circle cx="70" cy="44" r="26" fill="#ff8a3d" opacity=".85"/><rect y="118" width="320" height="62" fill="#22306a"/>`
     + `<path d="M150 126 L166 104 H314 L320 126 L296 160 H180 Z" fill="${b}"/><rect x="160" y="98" width="160" height="10" rx="5" fill="#3fae57"/>`
     + `<circle cx="196" cy="74" r="22" fill="${c}"/><circle cx="204" cy="68" r="6" fill="#fff"/><circle cx="206" cy="68" r="3" fill="#111"/><path d="M216 72 L230 76 L216 80 Z" fill="#ff8a3d"/>`
